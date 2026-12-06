@@ -1,0 +1,110 @@
+/* Um mundo por dia.
+   --t1 dominante · --t2 apoio · --t3 destaque · --on1 texto sobre t1 · --tf fonte do título
+   --pagebg / --pageink / --pagemuted: o "chão" da página · --pattern: textura do fundo · --fxc: cor das partículas */
+
+/* Padrões reutilizáveis */
+:root {
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='1.4' opacity='.8'/%3E%3Ccircle cx='120' cy='80' r='1' opacity='.6'/%3E%3Ccircle cx='60' cy='170' r='1.1' opacity='.7'/%3E%3Ccircle cx='210' cy='40' r='.9' opacity='.6'/%3E%3Ccircle cx='190' cy='200' r='1.3' opacity='.7'/%3E%3Ccircle cx='95' cy='225' r='.8' opacity='.5'/%3E%3C/g%3E%3Ccircle cx='170' cy='150' r='1.6' fill='%23ffd36e' opacity='.8'/%3E%3C/svg%3E");
+}
+
+/* ✈️ Chegada — céu de embarque */
+[data-dt=chegada] { --t1: #2f80c9; --t2: #7cc6f2; --t3: #ff8a5b; --on1: #fff; --tf: 'Righteous', sans-serif;
+  --pagebg: light-dark(#e6f3fc, #0f2236); --pageink: light-dark(#13324f, #e8f4ff); --pagemuted: light-dark(#4a6a88, #a9c6e0); --fxc: #fff;
+  --pattern: radial-gradient(ellipse 300px 90px at 10% 20%, #ffffffaa, transparent 70%), radial-gradient(ellipse 380px 110px at 90% 60%, #ffffff99, transparent 70%) }
+
+/* 🦖 Islands — aventura mística à luz de velas */
+[data-dt=ilhas] { --t1: #2c3d6b; --t2: #2c6b4f; --t3: #ffcf6b; --on1: #fdf7e6; --tf: 'IM Fell English SC', Georgia, serif;
+  --pagebg: #121a30; --pageink: #fbf3dc; --pagemuted: #cbbf9c; --fxc: #ffcf6b; --rail: #ffcf6b;
+  --pattern: var(--stars), radial-gradient(ellipse at 50% 0%, #2c6b4f55, transparent 60%); background-size: 240px 240px, 100% 100%; }
+[data-dt=ilhas] .dhead h1 { background: linear-gradient(180deg, #fff6d6, #ffcf6b 55%, #c8892d); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 10px #ffcf6b55) }
+[data-dt=ilhas] .card { background-image: linear-gradient(light-dark(#fffaf0, #1f2433), light-dark(#fffaf0, #1f2433)) }
+
+/* 🐬 SeaWorld — fundo do mar com luzes de Natal */
+[data-dt=mar] { --t1: #0b5d87; --t2: #0a9fb5; --t3: #ff6b6b; --on1: #fff; --tf: 'Fredoka', sans-serif;
+  --pagebg: #062a45; --pageink: #e7f8ff; --pagemuted: #9fd0e6; --fxc: #bfefff; --rail: #4fd1e8;
+  --pattern: radial-gradient(circle at 15% 85%, #0a9fb533 0 60px, transparent 61px), radial-gradient(circle at 85% 30%, #0a9fb522 0 90px, transparent 91px), linear-gradient(#0b4a6e, #041d33) }
+[data-dt=mar] .dhead h1 { text-shadow: 0 0 18px #4fd1e8aa, 0 3px 0 #ff6b6b }
+
+/* 🛍️ Compras — vitrine rosa */
+[data-dt=compras] { --t1: #c2185b; --t2: #f2a7b8; --t3: #f2b134; --on1: #fff; --tf: 'Playfair Display', Georgia, serif;
+  --pagebg: light-dark(#fdeef2, #2a0f1b); --pageink: light-dark(#4a0d26, #ffe6ef); --pagemuted: light-dark(#8a4a63, #e2a9bf); --fxc: #c2185b;
+  --pattern: repeating-linear-gradient(45deg, transparent 0 22px, light-dark(#f8d9e2, #3a1626) 22px 44px) }
+[data-dt=compras] .dhead h1 { text-shadow: 3px 3px 0 #f2b134 }
+/* 🛍️ Compras 2 — vitrine champanhe */
+[data-dt=compras2] { --t1: #8a5a12; --t2: #e0bf7a; --t3: #c2185b; --on1: #fff; --tf: 'Playfair Display', Georgia, serif;
+  --pagebg: light-dark(#f8f0e0, #241a0c); --pageink: light-dark(#3d2a08, #fbeed4); --pagemuted: light-dark(#7d6438, #d8bf8d); --fxc: #b8862b;
+  --pattern: repeating-linear-gradient(-45deg, transparent 0 22px, light-dark(#f0e2c4, #33250f) 22px 44px) }
+[data-dt=compras2] .dhead h1 { text-shadow: 3px 3px 0 #c2185b }
+
+/* 🏰 Magic Kingdom — noite de fogos sobre o castelo */
+[data-dt=castelo] { --t1: #3a2f8f; --t2: #9b8ce8; --t3: #ffd166; --on1: #fff; --tf: 'Cinzel', Georgia, serif;
+  --pagebg: #15103d; --pageink: #f3eeff; --pagemuted: #c4b8f2; --fxc: #ffe9a3; --rail: #ffd166;
+  --pattern: var(--stars), radial-gradient(ellipse at 50% -10%, #6a3d7a, transparent 60%); background-size: 240px 240px, 100% 100% }
+[data-dt=castelo] .dhead h1 { background: linear-gradient(100deg, #fff4cf, #ffd166 30%, #fffbe8 45%, #f2a93b 60%, #ffe39a); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; filter: drop-shadow(0 0 14px #ffd16677) }
+[data-dt=castelo] .card { border-image: none; box-shadow: var(--shadow), 0 0 0 1px #ffd16655 }
+
+/* 🌌 Epic Universe — cosmos e portais */
+[data-dt=cosmos] { --t1: #4b1fa0; --t2: #7a5cff; --t3: #4cc9a6; --on1: #fff; --tf: 'Orbitron', sans-serif;
+  --pagebg: #0b0820; --pageink: #eef0ff; --pagemuted: #b2abe6; --fxc: #c9f7ff; --rail: #4cc9a6;
+  --pattern: var(--stars), radial-gradient(circle at 80% 20%, #7a5cff33, transparent 40%), radial-gradient(circle at 10% 80%, #4cc9a633, transparent 40%); background-size: 200px 200px, 100% 100%, 100% 100% }
+[data-dt=cosmos] .dhead h1 { color: #fff; text-shadow: 0 0 10px #7a5cff, 0 0 26px #4cc9a6; font-size: clamp(28px, 5.4vw, 52px) }
+
+/* 🎬 Universal Studios — bastidores e letreiro de cinema */
+[data-dt=cinema] { --t1: #b3122e; --t2: #5a1520; --t3: #e9c46a; --on1: #fff; --tf: 'Bebas Neue', sans-serif;
+  --pagebg: #170a0d; --pageink: #fff3e0; --pagemuted: #d8b9a0; --fxc: #e9c46a; --rail: #e9c46a;
+  --pattern: radial-gradient(ellipse at 20% 0%, #e9c46a22, transparent 45%), radial-gradient(ellipse at 80% 0%, #e9c46a1a, transparent 45%), repeating-linear-gradient(90deg, transparent 0 3px, #ffffff05 3px 4px) }
+[data-dt=cinema] .dhead h1 { color: #ffe9a8; letter-spacing: 2px; text-shadow: 0 0 6px #e9c46a, 0 0 22px #b3122e; font-size: clamp(44px, 9vw, 84px) }
+[data-dt=cinema] .d-num { letter-spacing: 2px }
+[data-dt=cinema] .st-body, [data-dt=cinema] .card { border: 2px dashed light-dark(#e9c46a88, #e9c46a55) }
+
+/* 🦒 Busch Gardens — savana ao entardecer */
+[data-dt=savana] { --t1: #c4501f; --t2: #f4a261; --t3: #2a9d8f; --on1: #fff; --tf: 'Alfa Slab One', Georgia, serif;
+  --pagebg: light-dark(#f8e7cc, #2a160b); --pageink: light-dark(#4a230c, #fde9d2); --pagemuted: light-dark(#8a5a36, #e0b48b); --fxc: #ffd166; --rail: #c4501f;
+  --pattern: repeating-linear-gradient(135deg, transparent 0 30px, light-dark(#f2dab5, #33200f) 30px 34px, transparent 34px 60px) }
+[data-dt=savana] .dhead h1 { color: light-dark(#5a2a0e, #fde9d2); text-shadow: 3px 3px 0 #ffd27a }
+
+/* 🃏 Coringa — mesa de feltro */
+[data-dt=coringa] { --t1: #1f5e3b; --t2: #2f7d50; --t3: #e9c46a; --on1: #fffdf6; --tf: 'Rye', Georgia, serif;
+  --pagebg: #143d27; --pageink: #fffdf6; --pagemuted: #b9d6c2; --fxc: #fffdf680; --rail: #e9c46a;
+  --pattern: radial-gradient(ellipse at center, #2f7d50, transparent 70%) }
+[data-dt=coringa2] { --t1: #3b2f5e; --t2: #5a4b8a; --t3: #e9a23b; --on1: #fffdf6; --tf: 'Rye', Georgia, serif;
+  --pagebg: #241c3d; --pageink: #fffdf6; --pagemuted: #c8bde6; --fxc: #fffdf680; --rail: #e9a23b;
+  --pattern: radial-gradient(ellipse at center, #5a4b8a, transparent 70%) }
+[data-dt=coringa] .dhead h1, [data-dt=coringa2] .dhead h1 { text-shadow: 3px 3px 0 #c1121f }
+
+/* 🚗 Estrada para Miami — sol Art Déco */
+[data-dt=estrada] { --t1: #138f8a; --t2: #3fb6b0; --t3: #ff8a65; --on1: #fff; --tf: 'Limelight', Georgia, serif;
+  --pagebg: light-dark(#e8f6f3, #0c2725); --pageink: light-dark(#0f3d3a, #e2fbf7); --pagemuted: light-dark(#4b7a75, #9fd4cd); --fxc: #ffe3a3; --rail: #ff8a65;
+  --pattern: repeating-conic-gradient(from 0deg at 50% -10%, light-dark(#d6efea, #10302d) 0 6deg, transparent 6deg 12deg) }
+[data-dt=estrada] .dhead h1 { text-shadow: 2px 2px 0 #ff8a65, 4px 4px 0 #138f8a }
+
+/* 🎨 Wynwood — muro grafitado */
+[data-dt=wynwood] { --t1: #d81b60; --t2: #00bbf9; --t3: #fee440; --on1: #fff; --tf: 'Permanent Marker', cursive;
+  --pagebg: light-dark(#f6f1e8, #1a1418); --pageink: light-dark(#1b1b2f, #fff1f6); --pagemuted: light-dark(#5a5468, #d7b8c6); --fxc: #d81b60; --rail: #00bbf9;
+  --pattern: radial-gradient(circle at 8% 20%, #ff5d8f33 0 40px, transparent 41px), radial-gradient(circle at 92% 70%, #00bbf933 0 60px, transparent 61px), radial-gradient(circle at 60% 95%, #fee44044 0 50px, transparent 51px) }
+[data-dt=wynwood] .dhead h1 { transform: rotate(-2deg); transform-origin: left; text-shadow: 4px 4px 0 #00bbf9, 7px 7px 0 #1b1b2f }
+[data-dt=wynwood] .fx i:nth-child(3n) { color: #00bbf9 } [data-dt=wynwood] .fx i:nth-child(3n+1) { color: #fee440 }
+
+/* 🛫 Retorno — amanhecer */
+[data-dt=retorno] { --t1: #126782; --t2: #8ecae6; --t3: #fb8500; --on1: #fff; --tf: 'Righteous', sans-serif;
+  --pagebg: light-dark(#fdf1ea, #10202a); --pageink: light-dark(#163445, #e6f4fb); --pagemuted: light-dark(#5a7584, #a6c8d8); --fxc: #fff;
+  --pattern: linear-gradient(light-dark(#fbd3c2, #1a2f3d), transparent 50%) }
+
+/* Partículas multicoloridas na capa */
+[data-dt=home] .fx i:nth-child(5n) { color: #ffd36e }
+
+/* A fonte do tema Ilhas desenha 11 como 'II': números usam Cinzel */
+[data-dt=ilhas] .d-num, [data-dt=ilhas] .t-date b, [data-dt=ilhas] .st-n, [data-dt=ilhas] .steps li::before { font-family: 'Cinzel', Georgia, serif }
+
+/* Textos em t1 sobre cartões escuros ficam mais claros no modo escuro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) :is(.tl-t, .food .price b, .mini, .t-date b, .hr-big b) { color: color-mix(in srgb, var(--t1) 45%, #fff) }
+}
+:root[data-theme=dark] :is(.tl-t, .food .price b, .mini, .t-date b, .hr-big b) { color: color-mix(in srgb, var(--t1) 45%, #fff) }
+
+/* Capa e páginas gerais: céu estrelado */
+[data-dt=home] { --pattern: var(--stars); background-size: 240px 240px }
+
+/* Temas claros: destaques em t1 para manter contraste */
+:is([data-dt=chegada], [data-dt=compras], [data-dt=compras2], [data-dt=savana], [data-dt=estrada], [data-dt=wynwood], [data-dt=retorno]) :is(.eyebrow, .prog-t) { color: var(--t1) }
+:is([data-dt=chegada], [data-dt=compras], [data-dt=compras2], [data-dt=savana], [data-dt=estrada], [data-dt=wynwood], [data-dt=retorno]) .prog i { background: linear-gradient(90deg, var(--t1), var(--t3)); box-shadow: none }

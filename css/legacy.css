@@ -1,0 +1,14 @@
+/* Gerado automaticamente: cores claras para iPhones com iOS anterior a 17.5 (sem light-dark()). */
+@supports not (color: light-dark(#000, #fff)) {
+  :root { --bg: #fffaf3; --card: #ffffff; --ink: #1d2233; --muted: #5d6477; --line: #ece5da }
+  [data-dt=chegada] { --pagebg: #e6f3fc; --pageink: #13324f; --pagemuted: #4a6a88 }
+  [data-dt=ilhas] .card { background-image: linear-gradient(#fffaf0, #fffaf0) }
+  [data-dt=compras] { --pagebg: #fdeef2; --pageink: #4a0d26; --pagemuted: #8a4a63; --pattern: repeating-linear-gradient(45deg, transparent 0 22px, #f8d9e2 22px 44px) }
+  [data-dt=compras2] { --pagebg: #f8f0e0; --pageink: #3d2a08; --pagemuted: #7d6438; --pattern: repeating-linear-gradient(-45deg, transparent 0 22px, #f0e2c4 22px 44px) }
+  [data-dt=cinema] .st-body, [data-dt=cinema] .card { border: 2px dashed #e9c46a88 }
+  [data-dt=savana] { --pagebg: #f8e7cc; --pageink: #4a230c; --pagemuted: #8a5a36; --pattern: repeating-linear-gradient(135deg, transparent 0 30px, #f2dab5 30px 34px, transparent 34px 60px) }
+  [data-dt=savana] .dhead h1 { color: #5a2a0e }
+  [data-dt=estrada] { --pagebg: #e8f6f3; --pageink: #0f3d3a; --pagemuted: #4b7a75; --pattern: repeating-conic-gradient(from 0deg at 50% -10%, #d6efea 0 6deg, transparent 6deg 12deg) }
+  [data-dt=wynwood] { --pagebg: #f6f1e8; --pageink: #1b1b2f; --pagemuted: #5a5468 }
+  [data-dt=retorno] { --pagebg: #fdf1ea; --pageink: #163445; --pagemuted: #5a7584; --pattern: linear-gradient(#fbd3c2, transparent 50%) }
+}
